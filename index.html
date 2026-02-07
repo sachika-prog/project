@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Love 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs/qrcode.min.js"></script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+body{overflow:hidden;}
+
+.page{
+    width:100vw;height:100vh;
+    position:absolute;top:0;left:0;
+    display:none;text-align:center;
+}
+.active{display:block;}
+
+.hearts{
+    position:absolute;inset:0;
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    grid-template-rows:repeat(6,1fr);
+    pointer-events:none;
+}
+.heart{font-size:30px;opacity:.25;color:#ff5fa2;}
+
+/* PAGE 1 */
+#page1{background:linear-gradient(135deg,#ff7eb3,#ff758c);}
+#page1 h1{margin-top:30vh;font-size:42px;color:white;}
+.buttons{margin-top:40px;}
+button{
+    padding:14px 32px;font-size:18px;
+    border:none;border-radius:30px;cursor:pointer;
+}
+#yesBtn{background:white;color:#ff4f8b;}
+#noBtn{background:#ff4f8b;color:white;position:absolute;}
+
+#qrBox{
+    position:absolute;bottom:20px;right:20px;
+    background:white;padding:10px;border-radius:12px;
+}
+
+/* PAGE 2 */
+#page2{background:linear-gradient(135deg,#ff9a9e,#fad0c4);}
+#page2 h2{
+    margin-top:25px;
+    font-size:32px;font-weight:bold;font-style:italic;
+    color:#b8005a;
+}
+.nextBtn{margin-top:20px;background:#b8005a;color:white;}
+
+/* PAGE 3 */
+#page3{background:linear-gradient(135deg,#000,#222);}
+.letter{
+    width:85%;max-width:650px;
+    margin:10vh auto;
+    padding:30px;
+    background:linear-gradient(135deg,#ff5fa2,#ff9ad5);
+    border-radius:20px;
+}
+.letter p{
+    background:linear-gradient(135deg,#fff,#eee);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    text-align:left;
+    line-height:1.6;
+}
+.signature{
+    margin-top:20px;
+    text-align:right;
+    font-style:italic;font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+    <div class="hearts">
+        <div class="heart">💗</div><div class="heart">💗</div><div class="heart">💗</div>
+        <div class="heart">💗</div><div class="heart">💗</div><div class="heart">💗</div>
+        <div class="heart">💗</div><div class="heart">💗</div><div class="heart">💗</div>
+        <div class="heart">💗</div><div class="heart">💗</div><div class="heart">💗</div>
+    </div>
+
+    <h1>Do you love me</h1>
+
+    <div class="buttons">
+        <button id="yesBtn">Yes</button>
+        <button id="noBtn">No</button>
+    </div>
+
+    <div id="qrBox">
+        <div id="qrcode"></div>
+        <small>Scan Me 💖</small>
+    </div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+    <div class="hearts">
+        <div class="heart">💗</div><div class="heart">💗</div><div class="heart">💗</div>
+        <div class="heart">💗</div><div class="heart">💗</div><div class="heart">💗</div>
+    </div>
+
+    <h2>LOVE YOU MY ROWDY</h2>
+
+    <!-- Cartoon Cats -->
+    <svg width="280" height="180">
+        <circle cx="100" cy="100" r="40" fill="white"/>
+        <circle cx="170" cy="100" r="40" fill="#8b5a2b"/>
+        <circle cx="95" cy="65" r="6" fill="red"/>
+        <rect x="85" y="110" width="100" height="10" rx="5" fill="pink"/>
+        <text x="130" y="95" font-size="18">💋</text>
+    </svg>
+
+    <br>
+    <button class="nextBtn" onclick="goPage(3)">Click</button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page">
+    <div class="hearts">
+        <div class="heart">💗</div><div class="heart">💗</div><div class="heart">💗</div>
+        <div class="heart">💗</div><div class="heart">💗</div><div class="heart">💗</div>
+    </div>
+
+    <div class="letter">
+        <p>
+Nee enn life la kedaichadhu ennaku romba special aana feel.
+Nee ennoda life vandhadhuku aprm unna vida yaarum ennaku perusu illa nu thonuchu.
+Aprm nee evlo kastam padura nu ennaku theriyum nu nenaikuren
+aana ne en kuda irukum bothu unnaku andha kastam kammi aaga
+naan un kuda irukanum nu aasai paaduren.
+Nee enna paatukuradha vida naan unna paatukanum nu nenaikuren.
+Nee ennaku evlo special nu ennaku solla theriyala.
+But unna endha kaaranathukum naan miss pannidave kudadhunu iruken.
+Unna miss pannavum maaten.
+        </p>
+
+        <div class="signature">
+            with lotss of love by Sachu
+        </div>
+    </div>
+</div>
+
+<script>
+function goPage(n){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById('page'+n).classList.add('active');
+}
+document.getElementById('yesBtn').onclick=()=>goPage(2);
+
+// Runaway NO button
+const noBtn=document.getElementById('noBtn');
+noBtn.style.top="60%";noBtn.style.left="55%";
+noBtn.addEventListener('mouseover',()=>{
+    noBtn.style.top=Math.random()*80+"%";
+    noBtn.style.left=Math.random()*80+"%";
+});
+
+// QR CODE (opens same site)
+new QRCode(document.getElementById("qrcode"),{
+    text: window.location.href,
+    width:120,height:120
+});
+</script>
+
+</body>
+</html>
